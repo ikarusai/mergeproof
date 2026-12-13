@@ -3,14 +3,18 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 root=Path(os.environ["MP_ACTION"])
 sys.path.insert(0,str(root))
 from mergeproof import cli
 from mergeproof.core import load
 
-out=Path(os.environ["MP_OUT"])
+out=Path(os.environ["MP_OUT"]) if os.environ["MP_OUT"] else Path(tempfile.mkdtemp(prefix="mergeproof-action-",dir=os.environ.get("RUNNER_TEMP")))
 out.mkdir(parents=True,exist_ok=True)
+if (out/"report.json").exists() or (out/"summary.md").exists():
+    print("::error title=MergeProof::Use a fresh output directory; previous reports are not current evidence.")
+    raise SystemExit(2)
 fixtures=os.environ["MP_FIXTURES"] or str(root/"mergeproof/data/fixtures.json")
 policy=os.environ["MP_POLICY"] or str(root/"mergeproof/data/policy.json")
 common=["--fixtures",fixtures,"--policy",policy]

@@ -39,6 +39,7 @@ jobs:
         uses: ./
         with:
           host: chatgpt
+          output: .mergeproof/action
       - name: Assert the missing-evidence gate failed
         env:
           GATE_OUTCOME: ${{ steps.gate.outcome }}

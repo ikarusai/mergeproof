@@ -42,7 +42,7 @@ def receipts(bundle, policy, c):
 
 def safe(value):
     # Review is intentionally allowlisted; never emit raw answers or provenance.
-    return re.sub(r"[^a-zA-Z0-9_ .:/=(),–-]", "_", str(value))[:180]
+    return re.sub(r"[^a-zA-Z0-9_ .:;/=(),–-]", "_", str(value))[:180]
 
 
 def markdown(report):
@@ -145,7 +145,7 @@ def main(argv=None):
             with open(args.out,"x") as f:json.dump(c,f,indent=2)
             print("Created one-time collection challenge for "+args.host);return 0
         c=load(args.challenge)
-        if c.get("version")!=1:
+        if not isinstance(c,dict) or set(c)!={"version","commit","test_id","host","fixture_bundle_hash","schema_hash","policy_hash","created_at"} or type(c.get("version")) is not int or c["version"]!=1:
             raise ValueError("unsupported challenge version")
         expected={"commit":commit_sha(),"fixture_bundle_hash":digest(bundle),"schema_hash":digest(SCHEMA),"policy_hash":digest(policy)}
         if any(c.get(k)!=v for k,v in expected.items()):

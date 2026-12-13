@@ -20,8 +20,8 @@ inputs:
     description: Optional trusted base report for regression comparison
     default: ''
   output:
-    description: Output directory (summary.md and report.json)
-    default: .mergeproof/action
+    description: Fresh output directory (default unique runner temporary directory)
+    default: ''
 runs:
   using: composite
   steps:

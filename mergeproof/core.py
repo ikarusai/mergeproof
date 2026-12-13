@@ -52,7 +52,7 @@ def validate_receipt(r):
 
 
 def validate_policy(p):
-    if p.get("version") != 1 or type(p.get("max_age_seconds")) is not int or not 1 <= p["max_age_seconds"] <= 86400:
+    if not isinstance(p,dict) or set(p) != {"version","max_age_seconds","rules"} or type(p.get("version")) is not int or p["version"] != 1 or type(p.get("max_age_seconds")) is not int or not 1 <= p["max_age_seconds"] <= 86400:
         raise ValueError("invalid policy version or freshness window")
     if not isinstance(p.get("rules"), list) or not p["rules"]:
         raise ValueError("policy rules required")
@@ -85,7 +85,12 @@ def evaluate(bundle, policy, receipts, commit, host, test_id, now=None):
         raise ValueError("full commit SHA required")
     if not re.fullmatch(r"[A-Za-z0-9_-]{16,128}", test_id):
         raise ValueError("invalid one-time test ID")
+    if not isinstance(bundle,dict) or set(bundle) != {"version","fixtures"} or type(bundle["version"]) is not int or not isinstance(bundle["fixtures"],list):
+        raise ValueError("invalid fixture bundle")
     fixtures = bundle["fixtures"]
+    for f in fixtures:
+        if not isinstance(f,dict) or set(f) != {"id","tool","input","expected"} or not all(isinstance(f[k],str) and f[k] for k in ("id","tool")):
+            raise ValueError("invalid fixture")
     ids = [f["id"] for f in fixtures]
     if bundle.get("version") != 1 or not ids or len(set(ids)) != len(ids):
         raise ValueError("invalid or duplicate fixtures")
