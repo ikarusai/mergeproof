@@ -1,0 +1,5 @@
+All implementation and fixtures in MergeProof were created originally for this project.
+The synthetic example semantics are inspired by the public ikarusai/study-tools
+README example (https://github.com/ikarusai/study-tools, MIT), without copying
+its code or fixture files. Measurement rows are newly constructed synthetic
+values; no private source documents or chat transcripts are included.

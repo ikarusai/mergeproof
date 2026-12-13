@@ -1,0 +1,40 @@
+name: MergeProof release check
+description: Commit-bound release evidence with visible unverified host checks
+inputs:
+  host:
+    description: Target host (chatgpt or claude)
+    required: true
+  challenge:
+    description: Pre-collected challenge bound to the checked-out commit; absent means unverified
+    default: ''
+  receipts:
+    description: JSON array of receipts; absent means no evidence
+    default: ''
+  fixtures:
+    description: Fixture bundle path; default uses bundled synthetic contract
+    default: ''
+  policy:
+    description: Policy path; default requires observed evidence
+    default: ''
+  base-report:
+    description: Optional trusted base report for regression comparison
+    default: ''
+  output:
+    description: Output directory (summary.md and report.json)
+    default: .mergeproof/action
+runs:
+  using: composite
+  steps:
+    - name: Evaluate release evidence
+      shell: bash
+      env:
+        MP_HOST: ${{ inputs.host }}
+        MP_CHALLENGE: ${{ inputs.challenge }}
+        MP_RECEIPTS: ${{ inputs.receipts }}
+        MP_FIXTURES: ${{ inputs.fixtures }}
+        MP_POLICY: ${{ inputs.policy }}
+        MP_BASE: ${{ inputs.base-report }}
+        MP_OUT: ${{ inputs.output }}
+        MP_ACTION: ${{ github.action_path }}
+      run: |
+        python3 "$MP_ACTION/scripts/action_entry.py"

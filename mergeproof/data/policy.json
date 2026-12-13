@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "max_age_seconds": 3600,
+  "rules": [
+    {
+      "tool": "*",
+      "host": "*",
+      "require_server": true,
+      "require_host": true,
+      "require_answer": true,
+      "allowed_channels": [
+        "observed"
+      ]
+    }
+  ]
+}

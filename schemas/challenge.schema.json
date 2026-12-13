@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MergeProof challenge v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commit",
+    "test_id",
+    "host",
+    "fixture_bundle_hash",
+    "schema_hash",
+    "policy_hash",
+    "created_at",
+    "version"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string"
+    },
+    "test_id": {
+      "type": "string"
+    },
+    "host": {
+      "type": "string"
+    },
+    "fixture_bundle_hash": {
+      "type": "string"
+    },
+    "schema_hash": {
+      "type": "string"
+    },
+    "policy_hash": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}

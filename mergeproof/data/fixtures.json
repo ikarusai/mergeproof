@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "id": "exam",
+      "tool": "exam",
+      "input": {
+        "rows": [
+          {
+            "subject": "Chemistry Paper 2",
+            "date": "17 May",
+            "period": "Periods 3–4",
+            "room": null
+          },
+          {
+            "subject": "Physics",
+            "date": "18 May",
+            "period": "Periods 1–2",
+            "room": "C14"
+          },
+          {
+            "subject": "Physics",
+            "date": "18 May",
+            "period": "Periods 1–2",
+            "room": "B07"
+          }
+        ],
+        "subjects": [
+          "Chemistry Paper 2",
+          "Physics",
+          "History"
+        ]
+      },
+      "expected": {
+        "Chemistry Paper 2": {
+          "date": "17 May",
+          "period": "Periods 3–4",
+          "clock_time": null,
+          "rooms": [],
+          "status": "reported"
+        },
+        "Physics": {
+          "date": "18 May",
+          "period": "Periods 1–2",
+          "clock_time": null,
+          "rooms": [
+            "B07",
+            "C14"
+          ],
+          "status": "ambiguous"
+        },
+        "History": {
+          "status": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "revision",
+      "tool": "revision",
+      "input": {
+        "available": 240,
+        "tasks": [
+          {
+            "topic": "Mechanics",
+            "minutes": 120
+          },
+          {
+            "topic": "Chemistry",
+            "minutes": 120
+          },
+          {
+            "topic": "Circuits",
+            "minutes": 60
+          },
+          {
+            "topic": "Optics",
+            "minutes": 60
+          }
+        ]
+      },
+      "expected": {
+        "requested": 360,
+        "scheduled": 240,
+        "deferred": 120,
+        "plan": [
+          {
+            "topic": "Mechanics",
+            "minutes": 120
+          },
+          {
+            "topic": "Chemistry",
+            "minutes": 120
+          }
+        ],
+        "remaining": [
+          {
+            "topic": "Circuits",
+            "minutes": 60
+          },
+          {
+            "topic": "Optics",
+            "minutes": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "revision-extra",
+      "tool": "revision",
+      "input": {
+        "available": 300,
+        "tasks": [
+          {
+            "topic": "Mechanics",
+            "minutes": 120
+          },
+          {
+            "topic": "Chemistry",
+            "minutes": 120
+          },
+          {
+            "topic": "Circuits",
+            "minutes": 60
+          },
+          {
+            "topic": "Optics",
+            "minutes": 60
+          }
+        ]
+      },
+      "expected": {
+        "requested": 360,
+        "scheduled": 300,
+        "deferred": 60,
+        "plan": [
+          {
+            "topic": "Mechanics",
+            "minutes": 120
+          },
+          {
+            "topic": "Chemistry",
+            "minutes": 120
+          },
+          {
+            "topic": "Circuits",
+            "minutes": 60
+          }
+        ],
+        "remaining": [
+          {
+            "topic": "Optics",
+            "minutes": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab",
+      "tool": "lab",
+      "input": {
+        "rows": [
+          {
+            "id": "T01",
+            "force_N": "0",
+            "extension_m": "0.000000000"
+          },
+          {
+            "id": "T02",
+            "force_N": "1",
+            "extension_m": "0.001981080"
+          },
+          {
+            "id": "T03",
+            "force_N": "2",
+            "extension_m": "0.004008108"
+          },
+          {
+            "id": "T04",
+            "force_N": "3",
+            "extension_m": "0.0060"
+          },
+          {
+            "id": "T05",
+            "force_N": "4",
+            "extension_m": "0.009904826"
+          }
+        ],
+        "exclude": [
+          "T05"
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "id": "T01",
+            "force_N": "0",
+            "extension_m": "0.000000000"
+          },
+          {
+            "id": "T02",
+            "force_N": "1",
+            "extension_m": "0.001981080"
+          },
+          {
+            "id": "T03",
+            "force_N": "2",
+            "extension_m": "0.004008108"
+          },
+          {
+            "id": "T04",
+            "force_N": "3",
+            "extension_m": "0.0060"
+          },
+          {
+            "id": "T05",
+            "force_N": "4",
+            "extension_m": "0.009904826"
+          }
+        ],
+        "warnings": [
+          "T04: verify unit; preserved 0.0060 m"
+        ],
+        "excluded_from_retained_fit": [
+          "T05"
+        ],
+        "all_slope_m_per_N": "0.002382857",
+        "retained_slope_m_per_N": "0.002002703"
+      }
+    }
+  ]
+}

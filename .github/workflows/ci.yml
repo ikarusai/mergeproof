@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Unit and CLI integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Offline 60-second demo (self-test only)
+        run: python3 -m mergeproof demo
+      - name: Clean clone smoke
+        run: python3 scripts/clean_clone_smoke.py
+      - name: Display redacted demo report
+        if: always()
+        shell: bash
+        run: |
+          if test -f .mergeproof/demo/summary.md; then
+            cat .mergeproof/demo/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+  unverified-host-demonstration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Missing receipts must reject the release gate
+        id: gate
+        continue-on-error: true
+        uses: ./
+        with:
+          host: chatgpt
+      - name: Assert the missing-evidence gate failed
+        env:
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+        run: |
+          test "$GATE_OUTCOME" = failure
+          python3 -c 'import json; r=json.load(open(".mergeproof/action/report.json")); assert r["blocks_merge"]; assert all(x["host_evidence"]=="not_attempted" for x in r["rows"])'

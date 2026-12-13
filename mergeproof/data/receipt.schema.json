@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MergeProof receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commit",
+    "fixture_hash",
+    "schema_hash",
+    "policy_hash",
+    "test_id",
+    "fixture_id",
+    "host",
+    "tool",
+    "channel",
+    "issued_at",
+    "state",
+    "provenance",
+    "version",
+    "tool_output",
+    "answer"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "fixture_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "test_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,128}$"
+    },
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "simulated",
+        "manual",
+        "observed"
+      ]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "not_attempted",
+        "no_response",
+        "returned",
+        "tool_error",
+        "transport_error"
+      ]
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "tool_output": {},
+    "answer": {}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "observed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ]
+}

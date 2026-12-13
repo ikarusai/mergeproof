@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MergeProof report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commit",
+    "test_id",
+    "fixture_bundle_hash",
+    "schema_hash",
+    "policy_hash",
+    "generated_at",
+    "limitations",
+    "version",
+    "blocks_merge",
+    "rows"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string"
+    },
+    "test_id": {
+      "type": "string"
+    },
+    "fixture_bundle_hash": {
+      "type": "string"
+    },
+    "schema_hash": {
+      "type": "string"
+    },
+    "policy_hash": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "blocks_merge": {
+      "type": "boolean"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "MergeProof report row v1",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixture",
+          "tool",
+          "host",
+          "server",
+          "host_evidence",
+          "answer",
+          "channel",
+          "freshness",
+          "next_diagnostic",
+          "blocks_merge",
+          "reasons"
+        ],
+        "properties": {
+          "fixture": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "host_evidence": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "freshness": {
+            "type": "string"
+          },
+          "next_diagnostic": {
+            "type": "string"
+          },
+          "blocks_merge": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
